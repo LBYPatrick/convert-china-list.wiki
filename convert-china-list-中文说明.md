@@ -2,7 +2,7 @@
 
 
 # 简介
-将[felixonmars/dnsmasq-china-list](https://github.com/felixonmars/dnsmasq-china-list)来转换成给Bind/Shadowrocket/Shadowsocks-Windows/SwitchyOmega(目前仅支持自动指向shadowsocks代理，以后会改进)配置的小工具，配有已经转换好的开袋即食版本。
+将[felixonmars/dnsmasq-china-list](https://github.com/felixonmars/dnsmasq-china-list)或者[gfwlist](https://github.com/gfwlist/gfwlist)来转换成给Bind/Shadowrocket/Shadowsocks-Windows/SwitchyOmega(目前仅支持自动指向shadowsocks代理，以后会改进)配置的小工具，配有已经转换好的开袋即食版本。
 
 ## 使用方法 （转换小工具）
 
@@ -21,14 +21,13 @@
 这个方法就比较豪迈了，用法和linux的软件类似，你懂的。
 
 ```bash
-           --help                             : 显示提示信息
-     -s or --shadowrocket                     : 转换为shadowrocket配置。
-     -b or --bind                             : 转换为bind配置(变成一大堆zone什么的)。
-    -sw or --shadowsocks-windows	      : 转换为shadowsocks-windows专用的PAC。
-    -so or --switchyomega                     : 转换为shadowsocks-windows专用的PAC。（目前仅支持默认端口的shadowsocks代理）
-     -i or --input-file                       : 指定源文件。
-     -o or --output-file                      : 指定输出文件
-     -d or --dns                              : 指定DNS（需要在bind模式下提供此参数，因为不是每个人都用114.114.114.114，比如我）
+          --help                             : 显示提示信息
+    -s or --source-type                      : 指定源文件的类型(dnsmasq (0)? GFWList (1)?)
+    -c or --convert-to                       : 指定输出文件的类型 (shadowrocket (0)? bind (1)? 
+                                               shadowsocks-windows (2)? SwitchyOmega (3)?)
+    -i or --input-file                       : 指定源文件。
+    -o or --output-file                      : 指定输出文件
+    -d or --dns                              : 指定DNS（需要在bind模式下提供此参数，因为不是每个人都用114.114.114.114，比如我）
 	 
 ```
 
@@ -41,4 +40,8 @@
 
 ## 汉化
 都特么是自己人，我又不是老外。
+
+## 关于GFWList模式
+感谢[tylerliu](https://github.com/tylerliu)帮我写的base64转码函数，没有这个函数的话我可能根本就做不出来这个模式。（突然发现这个软件已经超越gfwlist2pac了...）
+
 
