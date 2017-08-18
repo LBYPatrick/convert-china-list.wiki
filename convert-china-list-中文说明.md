@@ -27,7 +27,8 @@
                                                shadowsocks-windows (2)? SwitchyOmega (3)?)
     -i or --input-file                       : 指定源文件。
     -o or --output-file                      : 指定输出文件
-    -d or --dns                              : 指定DNS（需要在bind模式下提供此参数，因为不是每个人都用114.114.114.114，比如我）
+    -d or --dns                              : 指定DNS（在bind模式下可以提供这个参数，可以把bind输出文件的forwarder全部指定成这
+                                               个参数指定的DNS）
 	 
 ```
 
@@ -38,8 +39,22 @@
 - Shadowsocks-Windows : 在程序根目录替换``pac.txt``为你生成的文件（或者是开袋即食的文件）即可。
 - SwitchyOmega        : ...这个直接添加情景模式然后导入PAC就行了，没多难
 
-## 汉化
-都特么是自己人，我又不是老外。
+## 示例
+
+```bash
+convert-china-list -s dnsmasq -i accelerated-domains.china.conf -o accelerated-domains.china.shadowrocket.conf -c 0
+convert-china-list -s dnsmasq -i accelerated-domains.china.conf -o accelerated-domains.china.bind.unblockYouku.conf -c 1 -d 158.69.209.100
+convert-china-list -s dnsmasq -i accelerated-domains.china.conf -o accelerated-domains.china.bind.conf -c 1
+convert-china-list -s dnsmasq -i accelerated-domains.china.conf -o pac.txt -c 2
+convert-china-list -s dnsmasq -i accelerated-domains.china.conf -o accelerated-domains.china.switchyomega.pac -c 3
+
+convert-china-list -s gfwlist -i gfwlist.txt -o gfwlist.shadowrocket.conf -c 0
+convert-china-list -s gfwlist -i gfwlist.txt -o gfwlist.bind.unblockYouku.conf -c 1 -d 158.69.209.100
+convert-china-list -s gfwlist -i gfwlist.txt -o gfwlist.bind.conf -c 1
+convert-china-list -s gfwlist -i gfwlist.txt -o gfwlist.pac.txt -c 2
+convert-china-list -s gfwlist -i gfwlist.txt -o gfwlist.switchyomega.pac -c 3
+
+```
 
 ## 关于GFWList模式
 感谢[tylerliu](https://github.com/tylerliu)帮我写的base64转码函数，没有这个函数的话我可能根本就做不出来这个模式。（突然发现这个软件已经超越gfwlist2pac了...）
