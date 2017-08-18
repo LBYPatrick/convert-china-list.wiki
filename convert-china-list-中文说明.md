@@ -42,11 +42,11 @@
 ## 示例
 
 ```bash
-convert-china-list -s dnsmasq -i accelerated-domains.china.conf -o accelerated-domains.china.shadowrocket.conf -c 0
-convert-china-list -s dnsmasq -i accelerated-domains.china.conf -o accelerated-domains.china.bind.unblockYouku.conf -c 1 -d 158.69.209.100
-convert-china-list -s dnsmasq -i accelerated-domains.china.conf -o accelerated-domains.china.bind.conf -c 1
-convert-china-list -s dnsmasq -i accelerated-domains.china.conf -o pac.txt -c 2
-convert-china-list -s dnsmasq -i accelerated-domains.china.conf -o accelerated-domains.china.switchyomega.pac -c 3
+convert-china-list -s dnsmasq -c shadowrocket -i accelerated-domains.china.conf -o accelerated-domains.china.shadowrocket.conf 
+convert-china-list -s dnsmasq -c 1 -i accelerated-domains.china.conf -o accelerated-domains.china.bind.unblockYouku.conf  -d 158.69.209.100
+convert-china-list -s dnsmasq -c bind -i accelerated-domains.china.conf -o accelerated-domains.china.bind.conf
+convert-china-list -s dnsmasq -c shadowsocks-windows -i accelerated-domains.china.conf -o pac.txt
+convert-china-list -s dnsmasq -c switchyomega -i accelerated-domains.china.conf -o accelerated-domains.china.switchyomega.pac
 
 convert-china-list -s gfwlist -i gfwlist.txt -o gfwlist.shadowrocket.conf -c 0
 convert-china-list -s gfwlist -i gfwlist.txt -o gfwlist.bind.unblockYouku.conf -c 1 -d 158.69.209.100
