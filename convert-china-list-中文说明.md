@@ -2,7 +2,7 @@
 
 
 # 简介
-将[felixonmars/dnsmasq-china-list](https://github.com/felixonmars/dnsmasq-china-list)或者[gfwlist](https://github.com/gfwlist/gfwlist)来转换成给Bind/Shadowrocket/Shadowsocks-Windows/SwitchyOmega(目前仅支持自动指向shadowsocks代理，以后会改进)配置的小工具，配有已经转换好的开袋即食版本。
+将[felixonmars/dnsmasq-china-list](https://github.com/felixonmars/dnsmasq-china-list)或者[gfwlist](https://github.com/gfwlist/gfwlist)来转换成给Bind/Shadowrocket/Shadowsocks-Windows/SwitchyOmega配置的小工具，配有已经转换好的开袋即食版本。
 
 ## 使用方法 （转换小工具）
 
